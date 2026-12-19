@@ -69,23 +69,26 @@ int main()
 {
     std::string source;
     std::cout << "Input source string: ";
-    std::cin >> source;
+    std::getline(std::cin, source);
+    
 
     std::string cmd;
     bool exit = false;
-    do
+    while (!exit)
     {
         std::cout << "Your string: ";
-        std::cin >> cmd;
+        if (!std::getline(std::cin, cmd) || cmd == "exit")
+        {
+            exit = true;
+        }
 
-        exit = cmd == "exit";
         auto idx = find_substring_light_rabin_karp(source, cmd);
         if (idx.has_value())
             std::cout << "Found by index: " << *idx << std::endl;
         else
             std::cout << "Not found" << std::endl;
 
-    } while (!exit);
+    }
     
 
     return 0;
